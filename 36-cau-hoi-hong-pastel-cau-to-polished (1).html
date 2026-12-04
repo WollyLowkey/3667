@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff0f6">
+<title>Phương Anh Chim bé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dongle:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#4b3041;--paper:#fff8fc;--pink:#f2b8d2;--bg:#fff0f6}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0}
+body{font-family:"Dongle",sans-serif;background:var(--bg);background-image:radial-gradient(#b8799a33 1.4px,transparent 1.4px);background-size:22px 22px;color:var(--ink)}
+button{font:inherit;color:inherit}
+.app{min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:24px 16px max(24px,env(safe-area-inset-bottom))}
+header,.progress,main,nav{width:100%;max-width:760px}
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+h1{font-size:clamp(36px,8vw,64px);line-height:.95;margin:0;background:var(--paper);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:8px 16px;transform:rotate(-1.5deg)}
+.count{font-size:clamp(24px,5vw,36px);font-weight:700;background:var(--ink);color:white;padding:2px 12px;white-space:nowrap;margin-top:5px}
+.progress{display:flex;gap:6px;margin-top:26px}
+.segment{height:18px;flex:1;border:3px solid #4b3041;background:#fff;display:flex;overflow:hidden}
+.segment span{flex:1}
+main{flex:1;display:flex;align-items:center;padding:32px 0}
+.card{width:100%;min-height: min(440px,55svh);padding:clamp(22px,6vw,48px);display:flex;flex-direction:column;justify-content:space-between;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);animation:pop .35s cubic-bezier(.2,1.2,.4,1) both}
+.tag{align-self:flex-start;font-size:clamp(20px,4vw,27px);font-weight:700;background:var(--paper);border:3px solid var(--ink);padding:0 12px;line-height:1.15}
+.question{font-size:clamp(34px,7.5vw,60px);line-height:1.03;margin:28px 0;overflow-wrap:anywhere}
+.heart{align-self:flex-end;font-size:48px;line-height:1}
+.timerbox{width:min(100%,390px);align-self:center;text-align:center;background:var(--paper);border:4px solid var(--ink);padding:16px;box-shadow:5px 5px 0 var(--ink)}
+.clock{font-size:clamp(58px,12vw,82px);line-height:.9;font-variant-numeric:tabular-nums}
+.timer-actions{display:flex;gap:10px;margin-top:14px}
+nav{display:flex;gap:14px}
+.btn{border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);cursor:pointer;font-size:clamp(23px,5vw,32px);font-weight:700;line-height:1;padding:12px 18px;transition:transform .1s,box-shadow .1s}
+.btn:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn:active:not(:disabled){transform:translate(5px,5px);box-shadow:0 0 0 var(--ink)}
+.btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:2px 2px 0 var(--ink)}
+.prev{background:#fff;min-width:112px}.next{flex:1;background:var(--ink);color:#fff}.pink{background:var(--pink)}.reset{background:#fff;padding-inline:18px}
+@keyframes pop{from{transform:translateY(24px) rotate(var(--r,0deg)) scale(.95);opacity:0}to{transform:translateY(0) rotate(var(--r,0deg)) scale(1);opacity:1}}
+@media(max-width:420px){.app{padding:18px 13px max(22px,env(safe-area-inset-bottom))}header{align-items:center;gap:8px}h1{font-size:clamp(29px,8vw,42px);padding:7px 10px}.count{font-size:25px;padding:2px 8px}.card{min-height: min(480px,62svh);padding:22px 18px}.question{font-size:clamp(30px,7.2vw,42px);line-height:1.12}.btn{padding:12px 13px}.prev{min-width:95px}.timerbox{padding:12px}.timer-actions{gap:8px}.timer-actions .btn{flex:1}}
+
+/* Falling typography + soft romantic atmosphere */
+h1{position:relative;isolation:isolate;overflow:hidden}
+h1 .letter{display:inline-block;opacity:0;transform:translateY(-55px) rotate(-9deg);animation:letterFall .72s cubic-bezier(.16,1.25,.35,1) forwards;animation-delay:calc(var(--i)*42ms)}
+@keyframes letterFall{0%{opacity:0;transform:translateY(-55px) rotate(-9deg);filter:blur(5px)}65%{opacity:1;transform:translateY(7px) rotate(2deg);filter:blur(0)}100%{opacity:1;transform:translateY(0) rotate(0)}}
+.question{animation:none;font-size:clamp(32px,6.5vw,54px);line-height:1.12;overflow-wrap:normal;word-break:normal;hyphens:none}
+.question .q-word{display:inline-block;white-space:nowrap;vertical-align:baseline}.question .q-char{white-space:pre-wrap}
+.question .q-char{display:inline-block;opacity:0;transform:translateY(-13px);animation:qCharFall .48s cubic-bezier(.2,.75,.25,1) forwards;animation-delay:calc(var(--char-i)*20ms)}
+@keyframes qCharFall{0%{opacity:0;transform:translateY(-13px)}65%{opacity:1;transform:translateY(2px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes questionDrop{0%{opacity:0;transform:translateY(-38px) rotate(-2deg);filter:blur(7px)}70%{opacity:1;transform:translateY(5px) rotate(.5deg);filter:blur(0)}100%{opacity:1;transform:translateY(0) rotate(0)}}
+.fall-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}
+.faller{position:absolute;top:-12vh;left:var(--x);font-size:var(--size);opacity:0;animation:petalFall var(--duration) linear var(--delay) infinite;filter:drop-shadow(0 2px 2px #8e557322)}
+@keyframes petalFall{0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}8%{opacity:var(--opacity)}50%{transform:translate3d(var(--drift),55vh,0) rotate(190deg)}92%{opacity:var(--opacity)}100%{transform:translate3d(calc(var(--drift)*-.5),112vh,0) rotate(390deg);opacity:0}}
+.card{transition:background .45s ease}
+.tag{animation:tagPop .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes tagPop{from{opacity:0;transform:translateY(-18px) scale(.85)}to{opacity:1;transform:translateY(0) scale(1)}}
+.btn{transition:transform .18s cubic-bezier(.2,1.4,.4,1),box-shadow .18s,background .2s}
+.heart{animation:heartBeat 2s ease-in-out infinite;transform-origin:center}
+@keyframes heartBeat{0%,100%{transform:scale(1)}8%{transform:scale(1.18)}16%{transform:scale(1)}24%{transform:scale(1.12)}34%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="fall-layer" id="fallLayer" aria-hidden="true"></div>
+<div class="app">
+<header><h1 id="brand">Phương Anh Chim bé</h1><div class="count" id="count">1/36</div></header>
+<div class="progress" id="progress" aria-label="Tiến độ"></div>
+<main><section class="card" id="card">
+<span class="tag" id="tag">Phần 1</span>
+<p class="question" id="question"></p>
+<span class="heart" id="heart">♡</span>
+</section></main>
+<nav>
+<button class="btn prev" id="prev" aria-label="Câu trước">← Trước</button>
+<button class="btn next" id="next" aria-label="Câu tiếp">Tiếp →</button>
+</nav>
+</div>
+<script>
+const SETS = [{"name": "Phần 1", "color": "#f8c8dc", "items": ["Nếu được chọn bất kỳ ai trên thế giới, cậu muốn mời ai đến dùng bữa tối?", "Cậu có muốn nổi tiếng không? Theo cách nào?", "Trước khi gọi điện thoại, cậu có bao giờ tập nói trước không? Vì sao?", "Với cậu, thế nào là một ngày “hoàn hảo”?", "Lần cuối bạn hát cho chính mình nghe là khi nào? Còn hát cho người khác?", "Nếu có thể sống đến 90 tuổi và giữ lại trí óc hoặc cơ thể của tuổi 30 trong 60 năm cuối đời, cậu chọn cái nào?", "Cậu có linh cảm bí mật nào về cách mình sẽ chết không?", "Hãy kể ba điều mà cậu và tớ dường như có chung.", "Trong cuộc sống, cậu thấy biết ơn nhất điều gì?", "Nếu có thể thay đổi một điều về cách cậu được nuôi dạy, đó sẽ là gì?", "Hãy dành bốn phút kể câu chuyện cuộc đời cậu, càng chi tiết càng tốt.", "Nếu ngày mai thức dậy có thêm một phẩm chất hay khả năng, cậu muốn đó là gì?"]}, {"name": "Phần 2", "color": "#f3d7e8", "items": ["Nếu có quả cầu pha lê cho bạn biết sự thật về bản thân, cuộc sống, tương lai hay bất cứ điều gì, cậu muốn biết điều gì?", "Có điều gì cậu mơ ước làm từ lâu chưa? Vì sao bạn chưa làm?", "Thành tựu lớn nhất trong cuộc đời cậu là gì?", "Bạn trân trọng điều gì nhất trong một tình bạn?", "Kỷ niệm quý giá nhất của cậu là gì?", "Kỷ niệm tồi tệ nhất của cậu là gì?", "Nếu biết một năm nữa mình sẽ đột ngột qua đời, cậu có thay đổi cách sống hiện tại không? Vì sao?", "Tình cậu có ý nghĩa gì với cậu?", "Tình yêu và sự trìu mến đóng vai trò gì trong cuộc sống của cậu?", "Lần lượt nói về một điểm tích cực ở tớ. Chia sẻ tổng cộng năm điều.", "Gia đình cậu gần gũi và ấm áp đến mức nào? Cậu có thấy tuổi thơ mình hạnh phúc hơn phần lớn mọi người không?", "Cậu cảm thấy thế nào về mối quan hệ giữa cậu và mẹ?"]}, {"name": "Phần 3", "color": "#eac9df", "items": ["Mỗi người nói ba câu “chúng ta” đúng sự thật. Ví dụ: “Chúng ta đều đang ở trong căn phòng này và cảm thấy…”", "Hoàn thành câu: “Tớ ước mình có một người để cùng chia sẻ…”", "Nếu sắp trở thành bạn thân của tớ, hãy chia sẻ điều họ nên biết về bạn.", "Hãy nói với tớ điều cậu thích ở họ.", "Hãy kể cho tớ một khoảnh khắc xấu hổ của cậu.", "Lần cuối bạn khóc trước mặt người khác là khi nào? Còn khóc một mình?", "Hãy nói điều bạn đã thích ở tớ.", "Theo bạn, điều gì quá nghiêm trọng để đem ra đùa cợt (nếu có)?", "Nếu tối nay cậu qua đời mà không kịp nói chuyện với ai, cậu sẽ tiếc nhất vì chưa nói với ai điều gì? Vì sao cậu chưa nói?", "Nhà cậu gặp hỏa hoạn. Sau khi đã cứu người thân và thú cưng, cậu có thời gian quay vào lấy một món đồ. Đó là gì? Vì sao?", "Trong gia đình, cái chết của ai sẽ khiến cậu đau lòng nhất? Vì sao?", "Chia sẻ một vấn đề riêng tư và hỏi ý kiến tớ sẽ xử lý thế nào. Sau đó nhờ họ nói lại cảm nhận của tớ về cậu."]}];
+const LAST = "Nhìn vào mắt nhau trong bốn phút.";
+const cards = SETS.flatMap((set, si)=>set.items.map((text,i)=>({kind:"q",text,set,n:si*12+i+1}))).concat([{kind:"last"}]);
+let index=0, seconds=240, running=false, interval=null;
+const $=id=>document.getElementById(id);
+const brand=$("brand");
+const brandText=brand.textContent;
+brand.textContent="";
+[...brandText].forEach((ch,i)=>{
+ const span=document.createElement("span");span.className="letter";span.style.setProperty("--i",i);
+ span.textContent=ch===" "?"\u00a0":ch;brand.appendChild(span);
+});
+const fallLayer=$("fallLayer");
+["♡","✿","୨୧","♥","✧"].forEach((symbol,i)=>{
+ for(let j=0;j<3;j++){
+  const el=document.createElement("span");el.className="faller";el.textContent=symbol;
+  el.style.setProperty("--x",`${(i*19+j*7+4)%100}%`);
+  el.style.setProperty("--size",`${14+(i+j)%3*7}px`);
+  el.style.setProperty("--duration",`${10+(i*3+j*2)%9}s`);
+  el.style.setProperty("--delay",`${-(i*2+j*3)}s`);
+  el.style.setProperty("--drift",`${-35+(i*17+j*13)%75}px`);
+  el.style.setProperty("--opacity",`${.22+((i+j)%4)*.09}`);
+  fallLayer.appendChild(el);
+ }
+});
+const progress=$("progress");
+SETS.forEach((set,si)=>{
+ const seg=document.createElement("div");seg.className="segment";
+ set.items.forEach(()=>{const s=document.createElement("span");seg.appendChild(s)});
+ progress.appendChild(seg);
+});
+function stopTimer(){running=false;if(interval){clearInterval(interval);interval=null}}
+function render(){
+ const card=cards[index], last=card.kind==="last";
+ $("count").textContent=last?"36/36":`${card.n}/36`;
+ $("tag").textContent=last?"Bước cuối":card.set.name;
+ const questionText=last?LAST:card.text;
+ $("question").textContent="";
+ let charIndex=0;
+ questionText.split(/(\s+)/).forEach(part=>{
+  if(/^\s+$/.test(part)){
+   $("question").appendChild(document.createTextNode(part));
+   return;
+  }
+  const word=document.createElement("span");
+  word.className="q-word";
+  [...part].forEach(ch=>{
+   const span=document.createElement("span");
+   span.className="q-char";
+   span.style.setProperty("--char-i",charIndex++);
+   span.textContent=ch;
+   word.appendChild(span);
+  });
+  $("question").appendChild(word);
+ });
+ void $("question").offsetWidth;
+ $("heart").style.display=last?"none":"block";
+ $("card").style.background=last?"#f6c9df":card.set.color;
+ $("card").style.setProperty("--r",index%2===0?"-1deg":"1deg");
+ $("card").style.animation="none";void $("card").offsetWidth;$("card").style.animation="";
+ document.querySelectorAll(".segment").forEach((seg,si)=>[...seg.children].forEach((part,k)=>{
+   part.style.background=(si*12+k+1)<=index+1?SETS[si].color:"transparent";
+ }));
+ $("prev").disabled=index===0;
+ $("next").textContent=index===cards.length-1?"Chơi lại ↺":"Tiếp →";
+ if(last){$("heart").style.display="none";renderTimer()}else{$("timerbox")?.remove()}
+}
+function renderTimer(){
+ let box=$("timerbox");
+ if(!box){
+  box=document.createElement("div");box.id="timerbox";box.className="timerbox";
+  box.innerHTML='<div class="clock" id="clock">04:00</div><div class="timer-actions"><button class="btn pink" id="toggle">Bắt đầu</button><button class="btn reset" id="reset" aria-label="Đặt lại">↺</button></div><p id="done" style="font-size:27px;margin:10px 0 0;display:none">Hết 4 phút ♡</p>';
+  $("card").appendChild(box);
+  $("toggle").addEventListener("click",toggleTimer);
+  $("reset").addEventListener("click",resetTimer);
+ }
+ updateClock();
+}
+function updateClock(){
+ const clock=$("clock");if(!clock)return;
+ clock.textContent=`${String(Math.floor(seconds/60)).padStart(2,"0")}:${String(seconds%60).padStart(2,"0")}`;
+ $("toggle").textContent=seconds===0?"Đã xong":running?"Tạm dừng":seconds===240?"Bắt đầu":"Tiếp tục";
+ $("toggle").disabled=seconds===0;
+ $("done").style.display=seconds===0?"block":"none";
+}
+function toggleTimer(){
+ if(seconds===0)return;
+ if(running){stopTimer();updateClock();return}
+ running=true;updateClock();
+ interval=setInterval(()=>{seconds--;if(seconds<=0){seconds=0;stopTimer()}updateClock()},1000);
+}
+function resetTimer(){stopTimer();seconds=240;updateClock()}
+$("prev").addEventListener("click",()=>{if(index>0){stopTimer();index--;render()}});
+$("next").addEventListener("click",()=>{stopTimer();if(index===cards.length-1){index=0;seconds=240}else index++;render()});
+render();
+</script>
+</body>
+</html>
